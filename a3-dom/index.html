@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Ghibli · Actividad 03</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div id="app" class="max-w-6xl mx-auto p-6">
+    <header class="text-center mb-8">
+      <h1 class="text-4xl font-bold bg-linear-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">Catálogo Studio Ghibli</h1>
+      <p class="text-slate-400 mt-1">Actividad 03 · DOM, eventos y formularios con Vue 3</p>
+    </header>
+
+    <!-- Formulario: valida campos vacíos y agrega sin recargar -->
+    <form @submit.prevent="agregar" class="bg-slate-900 rounded-2xl p-5 mb-4 grid gap-3 sm:grid-cols-5">
+      <input v-for="c in campos" :key="c.id" v-model="nueva[c.id]" :type="c.tipo" :placeholder="c.label"
+        :class="['bg-slate-800 rounded-lg px-3 py-2 outline-none border', errores.includes(c.id) ? 'border-red-500' : 'border-transparent focus:border-sky-500']">
+      <button class="bg-sky-600 hover:bg-sky-500 rounded-lg py-2 font-semibold cursor-pointer">Agregar</button>
+      <p v-if="mensaje" :class="['sm:col-span-5 text-sm font-semibold', mensaje.ok ? 'text-emerald-400' : 'text-red-400']">{{ mensaje.texto }}</p>
+    </form>
+
+    <!-- Buscador en tiempo real con el evento input -->
+    <input :value="busqueda" @input="busqueda = $event.target.value" placeholder="Buscar por título o director..."
+      class="w-full bg-slate-900 rounded-2xl px-5 py-3 mb-2 outline-none focus:ring-2 ring-sky-500">
+    <p class="text-slate-400 text-sm mb-6">Mostrando {{ filtradas.length }} de {{ peliculas.length }} películas</p>
+
+    <!-- Tarjetas generadas desde el array -->
+    <p v-if="cargando" class="text-center text-slate-400">Cargando películas...</p>
+    <p v-else-if="error" class="text-center text-red-400">{{ error }}</p>
+    <div v-else class="grid gap-5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+      <article v-for="p in filtradas" :key="p.id"
+        class="bg-slate-900 rounded-2xl overflow-hidden transition hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-900/40">
+        <img v-if="p.imagen" :src="p.imagen" :alt="p.titulo" class="w-full aspect-2/3 object-cover">
+        <div v-else class="w-full aspect-2/3 bg-linear-to-br from-sky-700 to-emerald-600 grid place-items-center text-6xl font-bold">{{ p.titulo[0] }}</div>
+        <div class="p-4">
+          <h3 class="font-semibold leading-tight">{{ p.titulo }}</h3>
+          <p class="text-sm text-slate-400">{{ p.director }} · {{ p.anio }}</p>
+          <span class="inline-block mt-2 text-xs font-bold bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded-full">★ {{ p.puntuacion }} / 100</span>
+        </div>
+      </article>
+      <p v-if="!filtradas.length" class="col-span-full text-center text-slate-400">No se encontraron películas.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
