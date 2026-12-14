@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad 04 - Directorio de usuarios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Directorio de usuarios</h1>
+    <p>Datos en vivo desde JSONPlaceholder con Axios</p>
+    <div class="herramientas">
+      <input type="search" id="buscador" placeholder="Buscar por nombre o ciudad..." aria-label="Buscar usuario">
+      <span id="contador" class="contador"></span>
+    </div>
+  </header>
+
+  <main>
+    <div id="estado" class="estado"></div>
+    <section id="usuarios" class="grilla"></section>
+  </main>
+
+  <footer>Actividad 04 · Bruno Zurita</footer>
+
+  <!-- Axios desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
